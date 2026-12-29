@@ -1,34 +1,12 @@
 'use client';
+
 import { use, useState } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Globe, Maximize2, X } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { projects } from '@/lib/data';
-import Starfield from '@/components/Starfield';
-import SocialImage from '@/components/SocialImage';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Layers, 
-  Cpu, 
-  ShieldCheck, 
-  ExternalLink, 
-  Calendar, 
-  CheckCircle2, 
-  Globe, 
-  Maximize2, 
-  X,
-  Sparkles
-} from 'lucide-react';
-
-function GithubIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
+import { PROFILE } from '@/lib/editorialData';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -39,7 +17,6 @@ export default function ProjectDetailsPage({ params }: PageProps) {
   const { lang, toggleLang } = useLanguage();
   const [activeImage, setActiveImage] = useState<string | null>(null);
 
-  // Find project by slug or numeric id
   const projectIndex = projects.findIndex(
     (p) => p.slug === resolvedParams.slug || p.id.toString() === resolvedParams.slug
   );
@@ -49,317 +26,338 @@ export default function ProjectDetailsPage({ params }: PageProps) {
   }
 
   const project = projects[projectIndex];
-  const theme = project.roomTheme;
-
-  // Previous & Next navigation
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
 
   return (
-    <main
-      className="project-page-root"
-      style={{
-        '--p-back': theme.back,
-        '--p-wall': theme.wallLeft,
-        '--p-ceiling': theme.ceiling,
-        '--p-floor': theme.floor,
-        '--p-accent': theme.accent,
-      } as React.CSSProperties}
-    >
-      {/* Dynamic Starfield Background */}
-      <div className="project-page-bg">
-        <Starfield />
-        <div className="project-bg-radial" />
-      </div>
-
-      {/* ── Top Fixed Navigation Bar ── */}
-      <header className="project-page-nav">
-        <div className="container project-nav-inner">
-          <Link href="/#projects" className="project-back-link">
-            <ArrowLeft size={18} className="back-icon" />
-            <span>{lang === 'fr' ? 'Retour au Portfolio' : 'Back to Portfolio'}</span>
+    <main className="proj-detail-main">
+      {/* Top Minimal Nav */}
+      <header className="proj-detail-nav">
+        <div
+          className="ed-container"
+          style={{
+            height: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+          }}
+        >
+          <Link
+            href="/#work"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              color: 'var(--ink)',
+            }}
+          >
+            <ArrowLeft size={16} />
+            <span>{lang === 'fr' ? 'Retour aux projets' : 'Back to work'}</span>
           </Link>
 
-          <div className="project-nav-center">
-            <span className="nav-brand-tag">MARC DELON // LABS</span>
-            <span className="nav-room-badge">{theme.roomNumber}</span>
-          </div>
+          <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--muted-light)' }}>
+            0{projectIndex + 1} / 0{projects.length}
+          </span>
 
-          <div className="project-nav-actions">
-            <button
-              type="button"
-              className="lang-toggle-btn"
-              onClick={toggleLang}
-            >
-              {lang === 'fr' ? 'EN' : 'FR'}
-            </button>
-            <Link href="/#contact" className="nav-contact-pill">
-              {lang === 'fr' ? 'Me Contacter' : 'Contact Me'}
-            </Link>
-          </div>
+          <button type="button" onClick={toggleLang} className="ed-lang-btn">
+            {lang === 'fr' ? 'EN' : 'FR'}
+          </button>
         </div>
       </header>
 
-      {/* ── Hero Banner Section ── */}
-      <section className="project-hero-section">
-        <div className="container">
-          <div className="project-hero-grid">
-            {/* Left: Floating 3D Card with Official Project Logo */}
-            <div className="project-hero-card-col">
-              <div className="project-detail-card" style={{ background: project.gradient }}>
-                <div 
-                  className={`detail-logo-wrap ${project.slug === 'vano-chat' ? 'is-dark-logo' : ''}`}
-                  style={project.slug === 'vano-chat' ? { background: '#000000', borderColor: 'rgba(255, 255, 255, 0.15)' } : undefined}
-                >
-                  <SocialImage
-                    src={project.logo}
-                    alt={`${project.title} Logo`}
-                    fill
-                    sizes="90px"
-                    style={{ objectFit: 'contain' }}
-                    className="detail-card-logo-img"
-                    preload={true}
-                    shimmerColor="amber"
-                  />
-                </div>
-                <div className="detail-card-badge">
-                  <span className="card-live-dot" />
-                  <span className="card-live-text">
-                    {lang === 'fr' ? 'PROJET MAJEUR' : 'FEATURED WORK'}
-                  </span>
-                </div>
-              </div>
-            </div>
+      {/* Hero Header */}
+      <section style={{ padding: 'clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3.5rem)' }}>
+        <div className="ed-container" style={{ maxWidth: 1020 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+            <span
+              style={{
+                padding: '4px 12px',
+                borderRadius: '9999px',
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--border)',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                color: 'var(--ink-soft)',
+              }}
+            >
+              {project.year}
+            </span>
+            <span
+              style={{
+                padding: '4px 12px',
+                borderRadius: '9999px',
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--border)',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                color: 'var(--muted)',
+                textTransform: 'uppercase',
+              }}
+            >
+              {project.category}
+            </span>
+          </div>
 
-            {/* Right: Massive Title & Overview Meta */}
-            <div className="project-hero-info-col">
-              <div className="project-meta-pill-row">
-                <span className="room-meta-pill">{theme.roomNumber}</span>
-                <span className="category-meta-pill">{project.category.toUpperCase()}</span>
-                <span className="year-meta-pill">
-                  <Calendar size={13} /> {project.year}
-                </span>
-              </div>
+          <h1
+            className="ed-heading"
+            style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1rem' }}
+          >
+            {project.title}
+          </h1>
 
-              <h1 className="project-hero-title">{project.title}</h1>
+          {project.tagline && (
+            <p style={{ fontSize: 'clamp(1.05rem, 1.8vw, 1.3rem)', color: 'var(--muted)', maxWidth: 720, lineHeight: 1.5 }}>
+              {project.tagline[lang]}
+            </p>
+          )}
 
-              {project.tagline && (
-                <p className="project-hero-tagline">{project.tagline[lang]}</p>
-              )}
-
-              {/* Quick Tech Badges */}
-              <div className="project-hero-tech-row">
-                {project.tech.map((t) => (
-                  <span key={t} className="hero-tech-chip">
-                    <span className="tech-chip-dot" />
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
+          {/* Actions */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '2rem' }}>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ed-pill-btn ed-pill-btn-dark"
+              >
+                <Globe size={15} />
+                <span>{lang === 'fr' ? 'Visiter le site en ligne' : 'Visit live site'}</span>
+                <ExternalLink size={14} />
+              </a>
+            )}
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ed-pill-btn ed-pill-btn-light"
+            >
+              <span>GitHub</span>
+              <ExternalLink size={14} />
+            </a>
           </div>
         </div>
       </section>
 
-      {/* ── Case Study Detailed Content ── */}
-      <section className="project-body-section">
-        <div className="container">
-          <div className="project-content-card">
-            {/* 1. Presentation & Architecture */}
-            <div className="case-study-block">
-              <div className="block-title-row">
-                <h2 className="block-title">
-                  {lang === 'fr'
-                    ? 'Architecture & Présentation Détaillée'
-                    : 'Architecture & In-Depth Overview'}
-                </h2>
-              </div>
-              <p className="block-paragraph">{project.longDescription[lang]}</p>
-            </div>
+      {/* Main Content */}
+      <section style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
+        <div className="ed-container" style={{ maxWidth: 1020 }}>
+          {/* Overview */}
+          <div
+            style={{
+              padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+              borderRadius: '24px',
+              background: 'var(--bg-subtle)',
+              border: '1px solid var(--border)',
+              marginBottom: '2.5rem',
+            }}
+          >
+            <span className="ed-section-eyebrow">
+              {lang === 'fr' ? 'Présentation & Architecture' : 'Overview & Architecture'}
+            </span>
+            <p style={{ fontSize: '1rem', color: 'var(--ink-soft)', lineHeight: 1.7 }}>
+              {project.longDescription[lang]}
+            </p>
 
-            {/* 2. Photo & Screenshot Showcase Gallery */}
-            {project.images && project.images.length > 0 && (
-              <div className="case-study-block">
-                <div className="block-title-row">
-                  <h2 className="block-title">
-                    {lang === 'fr'
-                      ? 'Captures d’Écran & Galerie du Projet'
-                      : 'Screenshots & Project Gallery'}
-                  </h2>
-                </div>
-                <div className="project-gallery-grid">
-                  {project.images.map((imgSrc, imgIdx) => (
-                    <div
-                      key={imgIdx}
-                      className="gallery-image-frame"
-                      onClick={() => setActiveImage(imgSrc)}
-                      title={lang === 'fr' ? 'Cliquez pour agrandir' : 'Click to enlarge'}
-                    >
-                      <SocialImage
-                        src={imgSrc}
-                        alt={`${project.title} screenshot ${imgIdx + 1}`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 450px"
-                        className="gallery-screenshot"
-                        style={{ objectFit: 'cover', objectPosition: 'top center' }}
-                        shimmerColor="dark"
-                      />
-                      <div className="gallery-hover-overlay">
-                        <span className="gallery-zoom-badge">
-                          <Maximize2 size={16} />
-                          <span>{lang === 'fr' ? 'Agrandir' : 'Enlarge'}</span>
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 3. Live Site / Online Deployment CTA Banner (Right after photos!) */}
-            <div className="live-deployment-banner">
-              <div className="live-banner-left">
-                <div className="live-status-indicator">
-                  <span className="live-status-pulse" />
-                  <span className="live-status-label">
-                    {lang === 'fr' ? 'APPLICATION EN LIGNE & DISPONIBLE' : 'LIVE APPLICATION & READY'}
-                  </span>
-                </div>
-                <h3 className="live-banner-heading">
-                  {lang === 'fr' ? 'Découvrez le projet en direct' : 'Experience the project live'}
-                </h3>
-                <p className="live-banner-sub">
-                  {lang === 'fr'
-                    ? 'Explorez l’interface interactive, testez les fonctionnalités et vivez l’expérience utilisateur.'
-                    : 'Explore the live interactive interface, test features and experience the full user journey.'}
-                </p>
-              </div>
-
-              <div className="live-banner-actions">
-                <a
-                  href={project.liveUrl || 'https://github.com/MarcDelon'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="live-visit-primary-btn"
-                >
-                  <Globe size={18} />
-                  <span>{lang === 'fr' ? 'Visiter le site en ligne' : 'Visit Live Website'}</span>
-                  <ExternalLink size={16} className="external-link-arrow" />
-                </a>
-
-                <a
-                  href="https://github.com/MarcDelon"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="live-source-secondary-btn"
-                >
-                  <GithubIcon size={17} />
-                  <span>{lang === 'fr' ? 'Dépôt GitHub' : 'GitHub Repo'}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* 4. Key Metrics */}
+            {/* Metrics */}
             {project.metrics && project.metrics.length > 0 && (
-              <div className="case-study-block">
-                <div className="block-title-row">
-                  <h2 className="block-title">
-                    {lang === 'fr'
-                      ? 'Performances & Métriques Clés'
-                      : 'Performance & Key Highlights'}
-                  </h2>
-                </div>
-                <div className="metrics-cards-grid">
-                  {project.metrics.map((m, idx) => (
-                    <div key={idx} className="metric-box">
-                      <span className="metric-num">{m.value}</span>
-                      <span className="metric-lbl">{m.label[lang]}</span>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                  gap: '1rem',
+                  marginTop: '1.75rem',
+                  paddingTop: '1.5rem',
+                  borderTop: '1px solid var(--border)',
+                }}
+              >
+                {project.metrics.map((m, idx) => (
+                  <div key={idx}>
+                    <div className="ed-heading" style={{ fontSize: '1.45rem' }}>
+                      {m.value}
                     </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 5. Technologies Deployed */}
-            <div className="case-study-block">
-              <div className="block-title-row">
-                <h2 className="block-title">
-                  {lang === 'fr'
-                    ? 'Stack Technique & Outils Déployés'
-                    : 'Technical Stack & Deployed Tools'}
-                </h2>
-              </div>
-              <div className="tech-badges-grid">
-                {project.tech.map((techItem) => (
-                  <div key={techItem} className="tech-detail-card">
-                    <CheckCircle2 size={16} className="tech-check-icon" />
-                    <span className="tech-name">{techItem}</span>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
+                      {m.label[lang]}
+                    </div>
                   </div>
                 ))}
               </div>
+            )}
+          </div>
+
+          {/* Gallery */}
+          {project.images.length > 0 && (
+            <div style={{ marginBottom: '3rem' }}>
+              <span className="ed-section-eyebrow">
+                {lang === 'fr' ? 'Captures d’écran' : 'Screenshots'}
+              </span>
+              <div className="proj-detail-gallery" style={{ marginTop: '0.5rem' }}>
+                {project.images.map((src, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveImage(src)}
+                    style={{
+                      position: 'relative',
+                      width: '100%',
+                      aspectRatio: '16 / 10',
+                      borderRadius: '18px',
+                      overflow: 'hidden',
+                      background: '#f2f2f2',
+                      border: '1px solid var(--border-strong)',
+                      boxShadow: 'var(--shadow-sm)',
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={src}
+                      alt={`${project.title} ${idx + 1}`}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        bottom: 10,
+                        right: 10,
+                        width: 32,
+                        height: 32,
+                        borderRadius: '9999px',
+                        background: 'rgba(14,14,14,0.75)',
+                        color: '#fff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Maximize2 size={14} />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Tech Stack */}
+          <div style={{ marginBottom: '3.5rem' }}>
+            <span className="ed-section-eyebrow">
+              {lang === 'fr' ? 'Technologies utilisées' : 'Tech Stack'}
+            </span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.5rem' }}>
+              {project.tech.map((t) => (
+                <span
+                  key={t}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '9px 15px',
+                    borderRadius: '9999px',
+                    background: '#ffffff',
+                    border: '1px solid var(--border-strong)',
+                    fontSize: '0.84rem',
+                    fontWeight: 600,
+                    color: 'var(--ink)',
+                  }}
+                >
+                  <CheckCircle2 size={14} color="#10b981" />
+                  {t}
+                </span>
+              ))}
             </div>
           </div>
 
-          {/* ── Bottom Corridor Navigation ── */}
-          <nav className="project-corridor-nav">
+          {/* Prev / Next Navigation */}
+          <nav
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '1rem',
+              paddingTop: '2rem',
+              borderTop: '1px solid var(--border)',
+            }}
+          >
             {prevProject ? (
-              <Link href={`/projects/${prevProject.slug}`} className="corridor-nav-btn prev-btn">
-                <ArrowLeft size={20} />
-                <div className="nav-btn-text">
-                  <span className="nav-btn-hint">
-                    {lang === 'fr' ? 'PROJET PRÉCÉDENT' : 'PREVIOUS PROJECT'}
-                  </span>
-                  <span className="nav-btn-title">{prevProject.title}</span>
-                </div>
+              <Link
+                href={`/projects/${prevProject.slug}`}
+                className="ed-pill-btn ed-pill-btn-light"
+              >
+                <ArrowLeft size={15} />
+                <span>{prevProject.title}</span>
               </Link>
             ) : (
-              <div className="corridor-nav-placeholder" />
+              <span />
             )}
 
-            <Link href="/#projects" className="corridor-back-hub">
-              <span>{lang === 'fr' ? 'Explorer tous les projets' : 'Explore all projects'}</span>
-            </Link>
-
             {nextProject ? (
-              <Link href={`/projects/${nextProject.slug}`} className="corridor-nav-btn next-btn">
-                <div className="nav-btn-text text-right">
-                  <span className="nav-btn-hint">
-                    {lang === 'fr' ? 'PROJET SUIVANT' : 'NEXT PROJECT'}
-                  </span>
-                  <span className="nav-btn-title">{nextProject.title}</span>
-                </div>
-                <ArrowRight size={20} />
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="ed-pill-btn ed-pill-btn-dark"
+              >
+                <span>{nextProject.title}</span>
+                <ArrowRight size={15} />
               </Link>
             ) : (
-              <div className="corridor-nav-placeholder" />
+              <Link href="/#work" className="ed-pill-btn ed-pill-btn-dark">
+                <span>{lang === 'fr' ? 'Tous les projets' : 'All projects'}</span>
+              </Link>
             )}
           </nav>
         </div>
       </section>
 
-      {/* ── Fullscreen Image Lightbox Modal ── */}
+      {/* Lightbox */}
       {activeImage && (
-        <div className="gallery-lightbox-backdrop" onClick={() => setActiveImage(null)}>
-          <div className="gallery-lightbox-dialog" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="lightbox-close-btn"
-              onClick={() => setActiveImage(null)}
-              title={lang === 'fr' ? 'Fermer' : 'Close'}
-            >
-              <X size={24} />
-            </button>
-            <SocialImage
-              src={activeImage}
-              alt="Zoomed project view"
-              width={1400}
-              height={850}
-              sizes="95vw"
-              className="lightbox-zoomed-img"
-              style={{ maxWidth: '95vw', maxHeight: '90vh', objectFit: 'contain', width: 'auto', height: 'auto' }}
-              shimmerColor="dark"
-            />
-          </div>
+        <div
+          onClick={() => setActiveImage(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 100,
+            background: 'rgba(10,10,10,0.86)',
+            backdropFilter: 'blur(10px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setActiveImage(null)}
+            aria-label="Close"
+            style={{
+              position: 'fixed',
+              top: 20,
+              right: 20,
+              width: 40,
+              height: 40,
+              borderRadius: '9999px',
+              background: '#ffffff',
+              color: 'var(--ink)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <X size={20} />
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={activeImage}
+            alt="Zoomed screenshot"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '94vw',
+              maxHeight: '88vh',
+              borderRadius: '14px',
+              objectFit: 'contain',
+              boxShadow: '0 24px 70px rgba(0,0,0,0.5)',
+            }}
+          />
         </div>
       )}
     </main>

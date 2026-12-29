@@ -1,19 +1,33 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/lib/LanguageContext';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  themeColor: '#ffffff',
 };
 
 export const metadata: Metadata = {
-  title: 'NZENANG TCHOUANTCHEU MARC DELON — Portfolio Full-Stack Developer',
+  title: 'Marc Delon — Full-Stack Developer & B3 IA & Big Data',
   description:
-    'Portfolio de MARC DELON NZENANG TCHOUANTCHEU, étudiant en Bachelor 2 Informatique (Tronc Commun 2025-2026, futur B3 Génie Logiciel 2026-2027) à KEYCE Cameroun. Développeur Full-Stack React JS, Node.js, Next.js.',
-  keywords: ['portfolio', 'développeur', 'react', 'nodejs', 'nextjs', 'cameroun', 'marc delon', 'KEYCE', 'génie logiciel'],
+    'Portfolio de NZENANG TCHOUANTCHEU MARC DELON, étudiant en Bachelor 3 IA & Big Data à KEYCE Cameroun et développeur Full-Stack chez Karbura SA (React, Next.js, Node.js).',
+  keywords: ['portfolio', 'développeur', 'react', 'nodejs', 'nextjs', 'IA', 'Big Data', 'cameroun', 'marc delon', 'KEYCE', 'Karbura SA'],
   authors: [{ name: 'NZENANG TCHOUANTCHEU MARC DELON' }],
   icons: {
     icon: '/MD.jpg',
@@ -21,7 +35,7 @@ export const metadata: Metadata = {
     apple: '/MD.jpg',
   },
   openGraph: {
-    title: 'Marc Delon — Portfolio Full-Stack Developer',
+    title: 'Marc Delon — Full-Stack Developer Portfolio',
     description: 'Développeur Full-Stack React JS, Node.js et Next.js basé à Douala, Cameroun.',
     type: 'website',
     images: ['/MD.jpg'],
@@ -30,19 +44,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
-      <head>
-        <link rel="icon" href="/MD.jpg" type="image/jpeg" />
-        <link rel="shortcut icon" href="/MD.jpg" type="image/jpeg" />
-        <link rel="apple-touch-icon" href="/MD.jpg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Preload critical entrance images for instantaneous above-the-fold render */}
-        <link rel="preload" as="image" href="/bamileke.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/photo.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/photo-front.webp" type="image/webp" />
-      </head>
-      <body>
+    <html lang="fr" className={`${inter.variable} ${plusJakarta.variable}`}>
+      <body className="antialiased">
         <LanguageProvider>
           {children}
         </LanguageProvider>

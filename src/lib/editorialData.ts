@@ -245,23 +245,24 @@ export interface ToolkitItem {
   angleDeg: number;
   ring: 'inner' | 'outer';
   abbr: string;
+  logo: string;
 }
 
 export const TOOLKIT_ITEMS: ToolkitItem[] = [
-  { name: 'React JS', category: { fr: 'Frontend', en: 'Frontend' }, level: 85, color: '#0284C7', bg: '#E0F2FE', angleDeg: -90, ring: 'inner', abbr: 'Re' },
-  { name: 'Next.js', category: { fr: 'Frontend', en: 'Frontend' }, level: 75, color: '#111111', bg: '#F4F4F5', angleDeg: -38, ring: 'outer', abbr: 'Nx' },
-  { name: 'JavaScript', category: { fr: 'Frontend', en: 'Frontend' }, level: 82, color: '#CA8A04', bg: '#FEF9C3', angleDeg: 0, ring: 'inner', abbr: 'JS' },
-  { name: 'HTML / CSS', category: { fr: 'Frontend', en: 'Frontend' }, level: 90, color: '#EA580C', bg: '#FFEDD5', angleDeg: 40, ring: 'outer', abbr: '</>' },
-  { name: 'Node.js', category: { fr: 'Backend', en: 'Backend' }, level: 80, color: '#15803D', bg: '#DCFCE7', angleDeg: 78, ring: 'inner', abbr: 'Nd' },
-  { name: 'Express.js', category: { fr: 'Backend', en: 'Backend' }, level: 78, color: '#18181B', bg: '#E4E4E7', angleDeg: 118, ring: 'outer', abbr: 'Ex' },
-  { name: 'PHP', category: { fr: 'Backend', en: 'Backend' }, level: 70, color: '#4F46E5', bg: '#E0E7FF', angleDeg: 152, ring: 'inner', abbr: 'PHP' },
-  { name: 'Java', category: { fr: 'Backend', en: 'Backend' }, level: 60, color: '#B91C1C', bg: '#FEE2E2', angleDeg: 192, ring: 'outer', abbr: 'Jv' },
-  { name: 'SQL / MySQL', category: { fr: 'Bases de Données', en: 'Databases' }, level: 78, color: '#0369A1', bg: '#E0F2FE', angleDeg: 224, ring: 'inner', abbr: 'SQL' },
-  { name: 'MongoDB', category: { fr: 'Bases de Données', en: 'Databases' }, level: 72, color: '#16A34A', bg: '#DCFCE7', angleDeg: 256, ring: 'outer', abbr: 'Mg' },
-  { name: 'PostgreSQL', category: { fr: 'Bases de Données', en: 'Databases' }, level: 65, color: '#1D4ED8', bg: '#DBEAFE', angleDeg: -145, ring: 'inner', abbr: 'PG' },
-  { name: 'Git / GitHub', category: { fr: 'Outils', en: 'Tools' }, level: 80, color: '#C2410C', bg: '#FFEDD5', angleDeg: -115, ring: 'outer', abbr: 'Git' },
-  { name: 'Cisco CCNA', category: { fr: 'Réseaux', en: 'Networks' }, level: 70, color: '#0E7490', bg: '#CFFAFE', angleDeg: 20, ring: 'outer', abbr: 'CCNA' },
-  { name: 'CapCut', category: { fr: 'Média', en: 'Media' }, level: 85, color: '#111111', bg: '#F3F4F6', angleDeg: -64, ring: 'outer', abbr: 'CC' },
+  { name: 'React JS', category: { fr: 'Frontend', en: 'Frontend' }, level: 85, color: '#0284C7', bg: '#E0F2FE', angleDeg: -90, ring: 'inner', abbr: 'Re', logo: '/logos/react.svg' },
+  { name: 'Next.js', category: { fr: 'Frontend', en: 'Frontend' }, level: 75, color: '#111111', bg: '#F4F4F5', angleDeg: -38, ring: 'outer', abbr: 'Nx', logo: '/logos/nextjs.svg' },
+  { name: 'JavaScript', category: { fr: 'Frontend', en: 'Frontend' }, level: 82, color: '#CA8A04', bg: '#FEF9C3', angleDeg: 0, ring: 'inner', abbr: 'JS', logo: '/logos/javascript.svg' },
+  { name: 'HTML / CSS', category: { fr: 'Frontend', en: 'Frontend' }, level: 90, color: '#EA580C', bg: '#FFEDD5', angleDeg: 40, ring: 'outer', abbr: '</>', logo: '/logos/html5.svg' },
+  { name: 'Node.js', category: { fr: 'Backend', en: 'Backend' }, level: 80, color: '#15803D', bg: '#DCFCE7', angleDeg: 78, ring: 'inner', abbr: 'Nd', logo: '/logos/nodejs.svg' },
+  { name: 'Express.js', category: { fr: 'Backend', en: 'Backend' }, level: 78, color: '#18181B', bg: '#E4E4E7', angleDeg: 118, ring: 'outer', abbr: 'Ex', logo: '/logos/express.svg' },
+  { name: 'PHP', category: { fr: 'Backend', en: 'Backend' }, level: 70, color: '#4F46E5', bg: '#E0E7FF', angleDeg: 152, ring: 'inner', abbr: 'PHP', logo: '/logos/php.svg' },
+  { name: 'Java', category: { fr: 'Backend', en: 'Backend' }, level: 60, color: '#B91C1C', bg: '#FEE2E2', angleDeg: 192, ring: 'outer', abbr: 'Jv', logo: '/logos/java.svg' },
+  { name: 'SQL / MySQL', category: { fr: 'Bases de Données', en: 'Databases' }, level: 78, color: '#0369A1', bg: '#E0F2FE', angleDeg: 224, ring: 'inner', abbr: 'SQL', logo: '/logos/mysql.svg' },
+  { name: 'MongoDB', category: { fr: 'Bases de Données', en: 'Databases' }, level: 72, color: '#16A34A', bg: '#DCFCE7', angleDeg: 256, ring: 'outer', abbr: 'Mg', logo: '/logos/mongodb.svg' },
+  { name: 'PostgreSQL', category: { fr: 'Bases de Données', en: 'Databases' }, level: 65, color: '#1D4ED8', bg: '#DBEAFE', angleDeg: -145, ring: 'inner', abbr: 'PG', logo: '/logos/postgresql.svg' },
+  { name: 'Git / GitHub', category: { fr: 'Outils', en: 'Tools' }, level: 80, color: '#C2410C', bg: '#FFEDD5', angleDeg: -115, ring: 'outer', abbr: 'Git', logo: '/logos/git.svg' },
+  { name: 'Cisco CCNA', category: { fr: 'Réseaux', en: 'Networks' }, level: 70, color: '#0E7490', bg: '#CFFAFE', angleDeg: 20, ring: 'outer', abbr: 'CCNA', logo: '/logos/cisco.svg' },
+  { name: 'CapCut', category: { fr: 'Média', en: 'Media' }, level: 85, color: '#111111', bg: '#F3F4F6', angleDeg: -64, ring: 'outer', abbr: 'CC', logo: '/logos/capcut.svg' },
 ];
 
 export interface MapMilestone {

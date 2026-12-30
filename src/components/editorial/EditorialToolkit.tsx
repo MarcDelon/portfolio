@@ -136,19 +136,23 @@ export default function EditorialToolkit() {
                         x: '-50%',
                         y: '-50%',
                         rotate: counterRotate,
-                        scale: isHighlighted ? 1.18 : 1,
-                        background: isHighlighted ? item.color : '#ffffff',
-                        color: isHighlighted ? '#ffffff' : item.color,
+                        scale: isHighlighted ? 1.22 : 1,
+                        background: '#ffffff',
                         borderColor: isHighlighted ? item.color : 'var(--border-strong)',
+                        borderWidth: isHighlighted ? '2px' : '1px',
                         boxShadow: isHighlighted
-                          ? '0 14px 32px rgba(0,0,0,0.2)'
+                          ? `0 14px 32px ${item.color}33`
                           : 'var(--shadow-sm)',
                         zIndex: isHighlighted ? 15 : 4,
                       }}
                     >
-                      <span style={{ fontWeight: 800, letterSpacing: '-0.03em' }}>
-                        {item.abbr}
-                      </span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.logo}
+                        alt={item.name}
+                        className="ed-tk-logo-img"
+                        loading="eager"
+                      />
                     </motion.button>
                   );
                 })}
@@ -192,21 +196,23 @@ export default function EditorialToolkit() {
                 >
                   <div
                     style={{
-                      width: 38,
-                      height: 38,
+                      width: 40,
+                      height: 40,
                       borderRadius: '11px',
-                      background: activeTool.color,
-                      color: '#ffffff',
+                      background: '#ffffff',
+                      padding: 7,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontFamily: 'var(--font-display)',
-                      fontWeight: 800,
-                      fontSize: activeTool.abbr.length > 3 ? '0.58rem' : '0.78rem',
                       flexShrink: 0,
                     }}
                   >
-                    {activeTool.abbr}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activeTool.logo}
+                      alt={activeTool.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -328,16 +334,22 @@ export default function EditorialToolkit() {
           position: absolute;
           left: calc(50% + var(--cos) * var(--r-outer));
           top: calc(50% + var(--sin) * var(--r-outer));
-          width: 52px;
-          height: 52px;
-          border-radius: 14px;
+          width: 54px;
+          height: 54px;
+          padding: 10px;
+          border-radius: 15px;
           border: 1px solid var(--border-strong);
           display: flex;
           align-items: center;
           justify-content: center;
-          font-family: var(--font-display);
-          font-size: 0.78rem;
-          transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ed-tk-logo-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+          pointer-events: none;
         }
         .ed-tk-node-inner {
           left: calc(50% + var(--cos) * var(--r-inner));
@@ -364,10 +376,10 @@ export default function EditorialToolkit() {
             --ray-len: 26px;
           }
           .ed-tk-node {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
+            padding: 7px;
             border-radius: 11px;
-            font-size: 0.62rem;
           }
           .ed-tk-desktop-word {
             display: none;

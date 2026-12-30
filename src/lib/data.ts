@@ -316,10 +316,9 @@ export const projects: Project[] = [
     icon: '🛍️',
     logo: '/image projet/jada/logo.webp',
     images: [
-      '/image projet/jada/jada.webp',
-      '/image projet/jada/jada2.webp',
-      '/image projet/jada/jada3.webp',
-      '/image projet/jada/jada 4.webp',
+      '/projects/jada/jada-hero.png',
+      '/projects/jada/jada-collections.png',
+      '/projects/jada/jada-footer.png',
     ],
     liveUrl: 'https://ja-da.vercel.app',
     roomTheme: {

@@ -272,7 +272,7 @@ export const MAP_MILESTONES: MapMilestone[] = [
       fr: 'Boutique mode moderne avec panier persistant et paiement.',
       en: 'Modern fashion store with persistent cart & Stripe checkout.',
     },
-    image: '/image projet/jada/jada.webp',
+    image: '/projects/jada/jada-hero.png',
     xPct: 72,
     yPct: 46,
     rotate: 2.5,

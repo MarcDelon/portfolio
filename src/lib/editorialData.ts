@@ -47,14 +47,14 @@ export const JOURNEY_ITEMS: JourneyItem[] = [
     },
     bullets: {
       fr: [
-        'Développement et maintenance de solutions web modernes et performantes',
-        'Collaboration étroite avec l’équipe technique sur l’architecture et les livraisons',
-        'Optimisation de l’expérience utilisateur et fiabilité des interfaces en production',
+        'Développement des portails ACAM Vie Groupe & ACAM Vie Cameroun (simulateur interactif de 14 produits)',
+        'Collaboration étroite avec l’équipe technique sur l’architecture et les livraisons en production',
+        'Optimisation de l’expérience utilisateur, accessibilité et performance web',
       ],
       en: [
-        'Building and maintaining modern, high-performance web solutions',
-        'Collaborating with the engineering team on architecture and delivery',
-        'Improving user experience and reliability of production interfaces',
+        'Built the ACAM Vie Group & ACAM Vie Cameroon portals (interactive 14-product simulator)',
+        'Collaborated with the engineering team on architecture and production releases',
+        'Optimized user experience, accessibility and web performance',
       ],
     },
     tech: ['React JS', 'Next.js', 'Node.js', 'PostgreSQL'],
@@ -223,18 +223,18 @@ export interface MapMilestone {
 
 export const MAP_MILESTONES: MapMilestone[] = [
   {
-    id: 'job-day',
-    label: 'Journée de l’Emploi',
-    subtitle: { fr: 'Douala · Egalité pour Tous', en: 'Douala · Egalité pour Tous' },
+    id: 'acam-vie',
+    label: 'ACAM Vie',
+    subtitle: { fr: 'Douala · Karbura SA', en: 'Douala · Karbura SA' },
     quote: {
-      fr: 'Site événementiel couvert à la TV & Radio Balafon.',
-      en: 'Event platform featured on Balafon TV & Radio.',
+      fr: 'Portails Groupe & Cameroun avec simulateur interactif de 14 produits.',
+      en: 'Group & Cameroon portals with interactive 14-product simulator.',
     },
-    image: '/projects/job-day/jobday-hero.png',
+    image: '/projects/acam-vie/acam-cameroun-hero.png',
     xPct: 50,
     yPct: 58,
     rotate: -2.5,
-    slug: 'job-day',
+    slug: 'acam-vie',
   },
   {
     id: 'legacy',
@@ -251,18 +251,18 @@ export const MAP_MILESTONES: MapMilestone[] = [
     slug: 'legacy-work',
   },
   {
-    id: 'vano-chat',
-    label: 'Vano Chat',
-    subtitle: { fr: 'Web · Temps réel', en: 'Web · Real-time' },
+    id: 'job-day',
+    label: 'Journée de l’Emploi',
+    subtitle: { fr: 'Douala · Egalité pour Tous', en: 'Douala · Egalité pour Tous' },
     quote: {
-      fr: 'Réseau social complet avec messagerie instantanée WebSockets.',
-      en: 'Full social network with WebSocket instant messaging.',
+      fr: 'Site événementiel couvert à la TV & Radio Balafon.',
+      en: 'Event platform featured on Balafon TV & Radio.',
     },
-    image: '/image projet/nova/nova accueil.webp',
+    image: '/projects/job-day/jobday-hero.png',
     xPct: 47,
     yPct: 30,
     rotate: -1.5,
-    slug: 'vano-chat',
+    slug: 'job-day',
   },
   {
     id: 'jada',

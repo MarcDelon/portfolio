@@ -225,6 +225,8 @@ export interface Project {
   logo: string;
   images: string[];
   liveUrl?: string;
+  secondaryLiveUrl?: string;
+  secondaryLiveLabel?: { fr: string; en: string };
   roomTheme: {
     roofTop: string;
     ceiling: string;
@@ -242,6 +244,63 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 0,
+    slug: 'acam-vie',
+    title: 'ACAM Vie — Groupe & Cameroun',
+    displayTitle: 'ACAM VIE',
+    tagline: {
+      fr: 'Portail Panafricain d’Assurance Vie & Simulateur Interactif de Produits (Karbura SA)',
+      en: 'Pan-African Life Insurance Portal & Interactive Product Simulator (Karbura SA)',
+    },
+    description: {
+      fr: 'Plateforme web multi-pays (Groupe, Cameroun, Centrafrique) réalisée chez Karbura SA avec simulateur interactif de produits d’épargne, placement et prévoyance.',
+      en: 'Multi-country web platform (Group, Cameroon, CAR) built at Karbura SA featuring an interactive savings, investment & life protection simulator.',
+    },
+    longDescription: {
+      fr: 'Conçue et développée au sein de Karbura SA pour la compagnie panafricaine d’assurance vie ACAM Vie (10 ans d’expertise, Cameroun & Centrafrique). La plateforme réunit le portail institutionnel ACAM Vie Groupe et le portail commercial ACAM Vie Cameroun, avec catalogue complet des solutions (Épargne pure, Mixte, Placement, Prévoyance), un moteur de simulation financière exécuté en temps réel côté client (calcul des primes, capital garanti, revalorisation et tableau d’évolution année par année), un espace agences et un accompagnement digital bilingue FR/EN.',
+      en: 'Designed and developed at Karbura SA for pan-African life insurer ACAM Vie (10 years of expertise across Cameroon & CAR). The platform combines the corporate ACAM Vie Group portal and ACAM Vie Cameroon customer portal, featuring a full product catalog (Pure Savings, Mixed, Investment, Protection), a real-time client-side actuarial estimation engine (premiums, guaranteed capital, yield projections & year-by-year table), branch locator and bilingual FR/EN experience.',
+    },
+    tech: ['Next.js', 'React JS', 'TypeScript', 'Moteur de Simulation', 'UI/UX', 'Bilingue FR/EN'],
+    category: 'web',
+    year: '2026',
+    featured: true,
+    gradient: 'linear-gradient(135deg, #163A1F 0%, #EAF2E8 100%)',
+    icon: '🛡️',
+    logo: '/logos/companies/karbura.png',
+    images: [
+      '/projects/acam-vie/acam-cameroun-hero.png',
+      '/projects/acam-vie/acam-groupe-hero.png',
+      '/projects/acam-vie/acam-simulateur-resultat.png',
+      '/projects/acam-vie/acam-simulateur-intro.png',
+      '/projects/acam-vie/acam-cameroun-solutions.png',
+      '/projects/acam-vie/acam-cameroun-offres.png',
+      '/projects/acam-vie/acam-groupe-presence.png',
+      '/projects/acam-vie/acam-groupe-valeurs.png',
+      '/projects/acam-vie/acam-cameroun-agences.png',
+    ],
+    liveUrl: 'https://acamvie-com.karbura.com/fr/cameroun',
+    secondaryLiveUrl: 'https://acamvie-com.karbura.com/fr/groupe',
+    secondaryLiveLabel: { fr: 'Portail ACAM Vie Groupe', en: 'ACAM Vie Group Portal' },
+    roomTheme: {
+      roofTop: '#163A1F',
+      ceiling: '#EAF2E8',
+      wallLeft: '#1E4D2B',
+      wallRight: '#1E4D2B',
+      back: '#0E2414',
+      floor: '#1A3B22',
+      accent: '#2E5E2E',
+      accentGlow: 'rgba(46, 94, 46, 0.35)',
+      textColor: '#ffffff',
+      roomNumber: 'ROOM // 00',
+      subLabel: 'Karbura SA · Simulateur',
+    },
+    metrics: [
+      { label: { fr: 'Produits simulables', en: 'Simulatable Products' }, value: '14 solutions' },
+      { label: { fr: 'Portails déployés', en: 'Portals Shipped' }, value: 'Groupe & CM' },
+      { label: { fr: 'Entreprise', en: 'Company' }, value: 'Karbura SA' },
+    ],
+  },
   {
     id: 1,
     slug: 'vano-chat',

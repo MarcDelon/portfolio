@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Globe, Maximize2, X 
 import { useLanguage } from '@/lib/LanguageContext';
 import { projects } from '@/lib/data';
 import { PROFILE } from '@/lib/editorialData';
+import AcamVieSimulator from '@/components/editorial/AcamVieSimulator';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -124,7 +125,23 @@ export default function ProjectDetailsPage({ params }: PageProps) {
                 className="ed-pill-btn ed-pill-btn-dark"
               >
                 <Globe size={15} />
-                <span>{lang === 'fr' ? 'Visiter le site en ligne' : 'Visit live site'}</span>
+                <span>
+                  {project.slug === 'acam-vie'
+                    ? lang === 'fr' ? 'ACAM Vie Cameroun' : 'ACAM Vie Cameroon'
+                    : lang === 'fr' ? 'Visiter le site en ligne' : 'Visit live site'}
+                </span>
+                <ExternalLink size={14} />
+              </a>
+            )}
+            {project.secondaryLiveUrl && (
+              <a
+                href={project.secondaryLiveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ed-pill-btn ed-pill-btn-light"
+              >
+                <Globe size={15} />
+                <span>{project.secondaryLiveLabel?.[lang] || 'Portal'}</span>
                 <ExternalLink size={14} />
               </a>
             )}
@@ -186,6 +203,9 @@ export default function ProjectDetailsPage({ params }: PageProps) {
               </div>
             )}
           </div>
+
+          {/* Interactive Embedded Product Simulator for ACAM Vie */}
+          {project.slug === 'acam-vie' && <AcamVieSimulator />}
 
           {/* Gallery */}
           {project.images.length > 0 && (

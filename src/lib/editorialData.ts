@@ -178,62 +178,6 @@ export const JOURNEY_ITEMS: JourneyItem[] = [
     logo: '/logos/companies/novadev.jpg',
     bigLabel: { fr: 'Entreprises accompagnées', en: 'Partner companies' },
   },
-  {
-    id: 'keyce-b3',
-    role: { fr: 'Bachelor 3 — IA & Big Data', en: 'Bachelor 3 — AI & Big Data' },
-    org: 'KEYCE Informatique',
-    period: 'Actuellement',
-    location: 'Cameroun',
-    summary: {
-      fr: 'Spécialisation en Intelligence Artificielle & Big Data, après validation du B1 et B2 Informatique.',
-      en: 'Specializing in Artificial Intelligence & Big Data, following B1 and B2 Computer Science.',
-    },
-    bullets: {
-      fr: [
-        'Formation actuelle en Bachelor 3 spécialité Intelligence Artificielle & Big Data',
-        'Réalisation de projets full-stack majeurs (Vano Chat, Jada E-Commerce, Eventpass)',
-        'Architecture de données, machine learning, développement web & mobile avancé',
-      ],
-      en: [
-        'Currently pursuing Bachelor 3 in Artificial Intelligence & Big Data',
-        'Built flagship full-stack platforms (Vano Chat, Jada E-Commerce, Eventpass)',
-        'Data engineering, machine learning, and advanced web & mobile development',
-      ],
-    },
-    tech: ['IA & Big Data', 'Python', 'React JS', 'Next.js', 'SQL'],
-    accentBg: '#0369A1',
-    accentText: '#FFFFFF',
-    badge: 'B3 · IA & Big Data',
-    bigNumber: 'B3',
-    bigLabel: { fr: 'IA & Big Data · En cours', en: 'AI & Big Data · Current' },
-  },
-  {
-    id: 'esprit-prepa',
-    role: { fr: 'Classe Préparatoire Maths-Physique', en: 'Math-Physics Preparatory Class' },
-    org: 'Esprit Prépa',
-    period: '2021 – 2024',
-    location: 'Cameroun',
-    summary: {
-      fr: "Formation scientifique intensive. Admis dans 13 grandes écoles d'ingénieurs.",
-      en: 'Intensive scientific training. Admitted to 13 engineering schools.',
-    },
-    bullets: {
-      fr: [
-        'Rigueur mathématique, analyse et physique appliquée à haut niveau',
-        'Admis dans 13 grandes écoles d’ingénieurs à l’issue des concours',
-      ],
-      en: [
-        'High-level mathematics, analysis and applied physics',
-        'Admitted to 13 prestigious engineering schools',
-      ],
-    },
-    tech: ['Maths', 'Physique', 'Algorithmique'],
-    accentBg: '#27272A',
-    accentText: '#FFFFFF',
-    badge: 'Prépa MP',
-    bigNumber: '13',
-    bigLabel: { fr: "Écoles d'ingénieurs", en: 'Engineering schools' },
-  },
 ];
 
 export interface ToolkitItem {

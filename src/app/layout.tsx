@@ -24,21 +24,21 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://marcdelon.vercel.app'),
   title: 'Marc Delon — Full-Stack Developer & B3 IA & Big Data',
   description:
     'Portfolio de NZENANG TCHOUANTCHEU MARC DELON, étudiant en Bachelor 3 IA & Big Data à KEYCE Cameroun et développeur Full-Stack chez Karbura SA (React, Next.js, Node.js).',
   keywords: ['portfolio', 'développeur', 'react', 'nodejs', 'nextjs', 'IA', 'Big Data', 'cameroun', 'marc delon', 'KEYCE', 'Karbura SA'],
   authors: [{ name: 'NZENANG TCHOUANTCHEU MARC DELON' }],
-  icons: {
-    icon: '/MD.jpg',
-    shortcut: '/MD.jpg',
-    apple: '/MD.jpg',
-  },
   openGraph: {
     title: 'Marc Delon — Full-Stack Developer Portfolio',
     description: 'Développeur Full-Stack React JS, Node.js et Next.js basé à Douala, Cameroun.',
     type: 'website',
-    images: ['/MD.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Marc Delon — Full-Stack Developer Portfolio',
+    description: 'Développeur Full-Stack React JS, Node.js et Next.js basé à Douala, Cameroun.',
   },
 };
 

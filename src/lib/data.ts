@@ -365,16 +365,9 @@ export const projects: Project[] = [
     icon: '🏢',
     logo: '/image projet/legacy/logo.webp',
     images: [
-      '/image projet/legacy/legacy accueille.webp',
-      '/image projet/legacy/legacy nos esapces.webp',
-      '/image projet/legacy/legacy nos espaces 2.webp',
-      '/image projet/legacy/legacy nos espaces 3.webp',
-      '/image projet/legacy/legacy nos services.webp',
-      '/image projet/legacy/legacy reserver.webp',
-      '/image projet/legacy/legacy tarif.webp',
-      '/image projet/legacy/legacy compte.webp',
-      '/image projet/legacy/legacy contact.webp',
-      '/image projet/legacy/legacy avis.webp',
+      '/projects/legacy/legacy-hero.png',
+      '/projects/legacy/legacy-spaces.png',
+      '/projects/legacy/legacy-bureau.png',
     ],
     liveUrl: 'https://group-legacy.com',
     roomTheme: {
@@ -421,10 +414,9 @@ export const projects: Project[] = [
     icon: '🎟️',
     logo: '/image projet/billeterie/logo.webp',
     images: [
-      '/image projet/billeterie/billeterie.webp',
-      '/image projet/billeterie/billeterie 2.webp',
-      '/image projet/billeterie/billeterie 3.webp',
-      '/image projet/billeterie/billeterie 4.webp',
+      '/projects/eventpass/eventpass-hero.png',
+      '/projects/eventpass/eventpass-create.png',
+      '/projects/eventpass/eventpass-scan.png',
     ],
     liveUrl: 'https://eventpass-ruddy.vercel.app',
     roomTheme: {
@@ -471,10 +463,9 @@ export const projects: Project[] = [
     icon: '📺',
     logo: '/image projet/job day/logo.webp',
     images: [
-      '/image projet/job day/job day accueil.webp',
-      '/image projet/job day/job day.webp',
-      '/image projet/job day/job day 2.webp',
-      '/image projet/job day/job day 3.webp',
+      '/projects/job-day/jobday-hero.png',
+      '/projects/job-day/jobday-activities.png',
+      '/projects/job-day/jobday-register.png',
     ],
     liveUrl: 'https://journees-emploi-formation-f98x.vercel.app',
     roomTheme: {

@@ -115,23 +115,24 @@ export default function EditorialExperience() {
                   aria-label={item.org}
                   style={{
                     flex: '0 0 auto',
-                    width: 44,
-                    height: 44,
+                    width: 48,
+                    height: 48,
                     borderRadius: '13px',
-                    background: isActive ? item.accentBg : '#f5f5f5',
-                    color: isActive ? item.accentText : 'var(--ink-soft)',
-                    border: isActive ? `2px solid ${item.accentBg}` : '1px solid var(--border)',
-                    boxShadow: isActive ? '0 8px 18px rgba(0,0,0,0.16)' : 'none',
+                    background: item.logo ? '#ffffff' : isActive ? '#111111' : '#f5f5f5',
+                    color: isActive ? '#ffffff' : 'var(--ink-soft)',
+                    border: isActive ? '1.5px solid var(--ink)' : '1px solid var(--border)',
+                    boxShadow: isActive ? '0 8px 18px rgba(0,0,0,0.1)' : 'none',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: item.logo ? 6 : 0,
+                    padding: item.logo ? 5 : 0,
                     fontFamily: 'var(--font-display)',
                     fontSize: item.bigNumber && item.bigNumber.length > 2 ? '0.62rem' : '0.84rem',
                     fontWeight: 800,
                     transform: isActive ? 'scale(1.08)' : 'scale(0.96)',
-                    opacity: isActive ? 1 : 0.65,
+                    opacity: isActive ? 1 : 0.6,
                     transition: 'all 0.25s var(--ease)',
+                    overflow: 'hidden',
                   }}
                 >
                   {item.logo ? (
@@ -139,7 +140,12 @@ export default function EditorialExperience() {
                     <img
                       src={item.logo}
                       alt={item.org}
-                      style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 6, background: '#fff', padding: 2 }}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain',
+                        borderRadius: 7,
+                      }}
                     />
                   ) : (
                     <span>{item.bigNumber || item.org.slice(0, 2)}</span>
@@ -345,48 +351,55 @@ export default function EditorialExperience() {
                     textAlign: 'center',
                   }}
                 >
-                  <div
-                    style={{
-                      width: 132,
-                      height: 132,
-                      borderRadius: '34px',
-                      background: activeItem.accentBg,
-                      color: activeItem.accentText,
-                      boxShadow: `0 24px 52px ${activeItem.accentBg}38`,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: activeItem.logo ? 22 : 0,
-                      marginBottom: '1.25rem',
-                    }}
-                  >
-                    {activeItem.logo ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
+                  {activeItem.logo ? (
+                    <div
+                      style={{
+                        width: 230,
+                        height: 120,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: '1.25rem',
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={activeItem.logo}
                         alt={activeItem.org}
                         style={{
-                          width: '100%',
-                          height: '100%',
+                          maxWidth: '100%',
+                          maxHeight: '100%',
+                          width: 'auto',
+                          height: 'auto',
                           objectFit: 'contain',
-                          background: '#ffffff',
-                          borderRadius: '18px',
-                          padding: 10,
+                          borderRadius: activeItem.id === 'novadev' ? '18px' : '0px',
                         }}
                       />
-                    ) : (
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        width: 124,
+                        height: 124,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: '1rem',
+                      }}
+                    >
                       <span
                         style={{
                           fontFamily: 'var(--font-display)',
-                          fontSize: activeItem.bigNumber && activeItem.bigNumber.length > 2 ? '2.4rem' : '3.6rem',
+                          fontSize: activeItem.bigNumber && activeItem.bigNumber.length > 2 ? '3.2rem' : '4.5rem',
                           fontWeight: 800,
-                          letterSpacing: '-0.05em',
+                          letterSpacing: '-0.06em',
+                          color: 'var(--ink)',
                         }}
                       >
                         {activeItem.bigNumber}
                       </span>
-                    )}
-                  </div>
+                    </div>
+                  )}
 
                   <div
                     style={{
